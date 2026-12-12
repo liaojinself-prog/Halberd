@@ -20,10 +20,7 @@ def load_ohlcv(path: str | Path, start: str | None = None, end: str | None = Non
     if not p.exists():
         raise FileNotFoundError(f"data file not found: {p}")
 
-    if p.suffix.lower() == ".parquet":
-        df = pd.read_parquet(p)
-    else:
-        df = pd.read_csv(p)
+    df = pd.read_parquet(p) if p.suffix.lower() == ".parquet" else pd.read_csv(p)
 
     df.columns = [str(c).strip().lower() for c in df.columns]
     date_col = next((c for c in ("date", "datetime", "time", "timestamp") if c in df.columns), None)
