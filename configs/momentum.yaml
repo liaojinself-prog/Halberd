@@ -1,0 +1,22 @@
+# 动量策略配置（时序动量，60 日回看）
+
+data:
+  path: data/synth.csv
+  symbol: SYNTH
+
+strategy:
+  name: momentum
+  params:
+    lookback: 60
+    threshold: 0.02
+    long_only: true
+
+backtest:
+  initial_capital: 1000000
+  fee_bps: 1.0
+  slippage_bps: 1.0
+  t_plus_one: true
+  allow_short: false
+
+runs_dir: runs
+seed: 42

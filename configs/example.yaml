@@ -1,0 +1,26 @@
+# Halberd 示例回测配置
+# 运行： halberd backtest --config configs/example.yaml
+
+data:
+  path: data/synth.csv
+  symbol: SYNTH
+  start: null
+  end: null
+
+strategy:
+  name: ma_cross
+  params:
+    fast: 20
+    slow: 60
+    long_only: true
+
+backtest:
+  initial_capital: 1000000
+  fee_bps: 1.0          # 单边手续费（万分之一）
+  slippage_bps: 1.0     # 单边滑点
+  t_plus_one: true      # 信号 t 生成，t+1 成交
+  allow_short: false
+  leverage: 1.0
+
+runs_dir: runs
+seed: 42
