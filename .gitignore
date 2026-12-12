@@ -30,10 +30,11 @@ coverage.xml
 *.nbconvert.ipynb
 
 # ---- Data / artifacts (never commit market data) ----
-data/
+data/*
 !data/.gitkeep
 artifacts/
-runs/
+runs/*
+!runs/.gitkeep
 logs/
 reports/
 *.parquet
